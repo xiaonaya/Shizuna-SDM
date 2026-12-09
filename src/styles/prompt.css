@@ -1,0 +1,17 @@
+html.prompt-html,
+body.prompt-body,
+body.prompt-body #root {
+  background: transparent !important;
+  overflow: hidden;
+}
+
+body.prompt-body {
+  padding: 4px;
+}
+
+/* Keep gooey-toast aligned to the transparent prompt window. */
+body.prompt-body [data-sonner-toaster],
+body.prompt-body [data-sonner-toaster][data-x-position="right"] {
+  right: 4px !important;
+  bottom: 4px !important;
+}

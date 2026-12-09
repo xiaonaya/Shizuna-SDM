@@ -1,0 +1,25 @@
+[package]
+name = "sdm-engine"
+version = "0.1.0"
+edition = "2021"
+description = "Segmented, resumable download engine for Shizuna Download Manager"
+license = "PolyForm-Noncommercial-1.0.0"
+
+[dependencies]
+futures-util = "0.3"
+hex = "0.4"
+parking_lot = "0.12"
+percent-encoding = "2"
+reqwest = { version = "0.13", default-features = false, features = ["rustls", "stream", "http2", "charset"] }
+serde = { version = "1", features = ["derive"] }
+sha2 = "0.11"
+thiserror = "2"
+tokio = { version = "1.54", features = ["rt-multi-thread", "macros", "fs", "sync", "time", "io-util"] }
+tokio-util = "0.7"
+url = "2"
+uuid = { version = "1", features = ["v4", "serde"] }
+
+[dev-dependencies]
+axum = "0.8"
+tempfile = "3"
+tokio = { version = "1", features = ["full"] }

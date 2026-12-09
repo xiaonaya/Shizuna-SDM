@@ -1,0 +1,91 @@
+/* Shizuna · Stillwater design tokens
+ * Move to src/styles/tokens.css in phase 3.
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Ink / paper */
+  --ink-950: #081113;
+  --ink-900: #0c1719;
+  --ink-800: #122023;
+  --ink-700: #1b2e32;
+  --paper-50: #f7f9f7;
+  --paper-100: #eff3f1;
+
+  /* Semantic */
+  --accent: #0e8e9e;
+  --accent-2: #2fa98c;
+  --success: #2e9e6b;
+  --danger: #c9553f;
+  --warn: #b5893c;
+
+  --bg: var(--paper-50);
+  --surface: #ffffff;
+  --surface-2: var(--paper-100);
+  --text: #10201f;
+  --text-dim: #5c706e;
+  --hairline: rgba(16, 32, 31, 0.08);
+
+  /* Shape */
+  --r-card: 16px;
+  --r-ctl: 10px;
+  --r-pill: 999px;
+
+  /* Material */
+  --shadow-card: 0 24px 48px -32px rgba(8, 24, 26, 0.35);
+  --inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.7);
+  --card-wash: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.6) 0%,
+    rgba(255, 255, 255, 0) 46%
+  );
+
+  /* Glow */
+  --glow-rgb: 14, 142, 158;
+  --theme-glow-factor: 1;
+
+  /* Type */
+  --font-ui: "Segoe UI Variable Text", "Segoe UI", system-ui, "Noto Sans SC",
+    "Microsoft YaHei UI", sans-serif;
+  --font-mono: "Cascadia Code", "SFMono-Regular", Consolas, monospace;
+
+  /* Motion (non-spring only for reduced-motion fallbacks) */
+  --dur-fast: 140ms;
+  --dur-base: 220ms;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --accent: #46c2cf;
+  --accent-2: #79dcc0;
+  --success: #6fd39b;
+  --danger: #e58371;
+  --warn: #d9b36a;
+
+  --bg: #0a1214;
+  --surface: #0f1a1d;
+  --surface-2: #142326;
+  --text: #e6efec;
+  --text-dim: #93a8a5;
+  --hairline: rgba(163, 209, 209, 0.1);
+
+  --shadow-card: 0 28px 56px -30px rgba(0, 0, 0, 0.7);
+  --inset-top: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  --card-wash: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.045) 0%,
+    rgba(255, 255, 255, 0) 52%
+  );
+
+  --glow-rgb: 70, 194, 207;
+  --theme-glow-factor: 0.72;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+  }
+}

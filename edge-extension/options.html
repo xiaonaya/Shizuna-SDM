@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="stillwater-dark">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Shizuna Bridge · 设置</title>
+    <link rel="stylesheet" href="options.css" />
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true">
+      <span class="blob blob-a"></span>
+      <span class="blob blob-b"></span>
+    </div>
+
+    <main class="page">
+      <header class="head">
+        <img class="mark" src="icons/128.png" alt="" width="46" height="46" />
+        <div class="head-text">
+          <p class="eyebrow">SHIZUNA BRIDGE</p>
+          <h1>浏览器接管</h1>
+          <p class="sub">浏览器下载 → Shizuna Download Manager</p>
+        </div>
+        <span class="status" id="status" data-state="idle">
+          <i class="dot"></i><span id="statusText">未检测</span>
+        </span>
+      </header>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>连接</h2>
+          <span class="theme-chip" id="themeChip" title="外观跟随桌面端">跟随软件</span>
+        </div>
+
+        <div class="row">
+          <label class="label" for="port">
+            <span>端口</span>
+            <small>与 SDM 设置页显示一致</small>
+          </label>
+          <input
+            id="port"
+            class="input input-port"
+            type="number"
+            min="1"
+            max="65535"
+            inputmode="numeric"
+            autocomplete="off"
+            spellcheck="false"
+          />
+        </div>
+
+        <div class="row row-stack">
+          <label class="label" for="secret">
+            <span>Secret</span>
+            <small>SDM 启动时生成，仅存本机</small>
+          </label>
+          <div class="secret-wrap">
+            <input
+              id="secret"
+              class="input input-secret"
+              type="password"
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="粘贴 SDM 中显示的 64 位 secret"
+            />
+            <button class="chip-btn" id="reveal" type="button">显示</button>
+            <button class="chip-btn" id="paste" type="button">粘贴</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-head">
+          <h2>行为</h2>
+        </div>
+
+        <div class="row row-switch">
+          <div class="label">
+            <span>启用接管</span>
+            <small>关闭后浏览器保持原生下载</small>
+          </div>
+          <label class="switch">
+            <input id="enabled" type="checkbox" />
+            <span class="track"><span class="knob"></span></span>
+          </label>
+        </div>
+
+        <div class="row row-switch">
+          <div class="label">
+            <span>携带 Cookie</span>
+            <small>需登录的下载链接依赖此项</small>
+          </div>
+          <label class="switch">
+            <input id="captureCookies" type="checkbox" />
+            <span class="track"><span class="knob"></span></span>
+          </label>
+        </div>
+
+        <p class="hint" id="cookieHint">
+          开启后浏览器会请求“访问所有网站”的权限，仅用于读取当前下载地址的 Cookie。
+          扩展不会上传任何数据，也不与外网通信。
+        </p>
+
+        <div class="actions">
+          <button class="btn" id="test" type="button">测试连接</button>
+          <span class="test-result" id="testResult"></span>
+        </div>
+      </section>
+
+      <footer class="foot">
+        <span id="saveState" class="save-state">修改会自动保存</span>
+        <span class="privacy">所有通信仅发生在 127.0.0.1</span>
+      </footer>
+    </main>
+
+    <script src="options.js"></script>
+  </body>
+</html>

@@ -10,3 +10,4 @@ Thumbs.db
 design/tools/__pycache__/
 
 *.tsbuildinfo
+release/*.exe

@@ -1,0 +1,231 @@
+/* Shizuna · Glow system
+ * Rules:
+ *  - only transform / opacity / filter animate;
+ *  - no animated box-shadow, width, top, left, margin;
+ *  - every glow has an off state (no idle light);
+ *  - prefers-reduced-motion disables all loops and pulses.
+ * Move to src/styles/glow.css in phase 3.
+ */
+
+/* ---------- progress glow layer ---------- */
+/* JS sets --glow-alpha (0 when paused/queued/done) and --glow-blur (4/9/14/20px). */
+.glow-layer {
+  position: absolute;
+  inset: -3px -6px;
+  border-radius: inherit;
+  pointer-events: none;
+  background: rgb(var(--glow-rgb));
+  filter: blur(var(--glow-blur, 9px));
+  opacity: calc(var(--glow-alpha, 0) * var(--theme-glow-factor));
+  transform: scale(var(--glow-spread, 1));
+  transition: opacity 180ms ease-out, transform 240ms ease-out,
+    filter 260ms ease-out;
+  will-change: opacity, transform;
+  contain: strict;
+}
+
+/* ---------- card bottom flowing band (downloading only) ---------- */
+.card-band {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  overflow: hidden;
+  pointer-events: none;
+  border-radius: 0 0 var(--r-card) var(--r-card);
+  opacity: 0;
+  transition: opacity 200ms ease-out;
+}
+
+.card-band[data-active="true"] {
+  opacity: 1;
+}
+
+.card-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(var(--glow-rgb), 0.55) 35%,
+    rgba(var(--glow-rgb), 0.9) 50%,
+    rgba(var(--glow-rgb), 0.55) 65%,
+    transparent 100%
+  );
+  opacity: 0.38;
+  transform: translateX(-45%);
+  animation: band-flow 6s linear infinite;
+  will-change: transform;
+}
+
+@keyframes band-flow {
+  from {
+    transform: translateX(-45%);
+  }
+  to {
+    transform: translateX(145%);
+  }
+}
+
+/* ---------- completion pulse (once, ~800ms) ---------- */
+.pulse-done::after,
+.card[data-status="completed"][data-just-completed="true"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(111, 211, 155, 0.55),
+    0 0 28px 2px rgba(111, 211, 155, 0.28);
+  animation: done-pulse 800ms ease-out 1 forwards;
+}
+
+@keyframes done-pulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  18% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.005);
+  }
+}
+
+/* ---------- failure breathing (2s loop) ---------- */
+.card[data-status="failed"]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: 0 0 0 1px rgba(229, 131, 113, 0.35);
+  opacity: 0;
+  animation: error-breathe 2s ease-in-out infinite;
+}
+
+@keyframes error-breathe {
+  0%,
+  100% {
+    opacity: 0.08;
+  }
+  50% {
+    opacity: 0.3;
+  }
+}
+
+/* ---------- add panel top halo (once, <=600ms) ---------- */
+.panel-halo {
+  position: absolute;
+  top: -40%;
+  left: 50%;
+  width: 140%;
+  height: 90%;
+  transform: translateX(-50%) scale(0.9);
+  pointer-events: none;
+  background: radial-gradient(
+    50% 50% at 50% 50%,
+    rgba(var(--glow-rgb), 0.22) 0%,
+    rgba(var(--glow-rgb), 0.06) 38%,
+    transparent 68%
+  );
+  opacity: 0;
+  filter: blur(24px);
+  will-change: opacity, transform;
+}
+
+.panel-open .panel-halo {
+  animation: panel-halo 600ms ease-out 1 forwards;
+}
+
+@keyframes panel-halo {
+  0% {
+    opacity: 0.5;
+    transform: translateX(-50%) scale(0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-50%) scale(1.06);
+  }
+}
+
+/* ---------- global ambient light (OFF by default) ---------- */
+.ambient-glow {
+  position: fixed;
+  inset: -20%;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background:
+    radial-gradient(
+      38% 42% at 24% 18%,
+      rgba(var(--glow-rgb), 0.18) 0%,
+      transparent 70%
+    ),
+    radial-gradient(
+      42% 46% at 78% 82%,
+      rgba(47, 169, 140, 0.14) 0%,
+      transparent 72%
+    );
+  transform: scale(1);
+  transition: opacity 1.2s ease-out;
+  will-change: transform, opacity;
+  contain: strict;
+}
+
+:root[data-ambient="on"] .ambient-glow {
+  opacity: calc(0.55 * var(--theme-glow-factor));
+  animation: ambient-drift 16s ease-in-out infinite alternate;
+}
+
+@keyframes ambient-drift {
+  from {
+    transform: scale(1) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.1) translate3d(1.5%, -1.2%, 0);
+  }
+}
+
+/* ---------- reduced motion: kill every loop / pulse / drift ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .card-band::before {
+    animation: none;
+    transform: translateX(0);
+    opacity: 0.28;
+  }
+
+  .card-band[data-active="true"] {
+    opacity: 0.45;
+  }
+
+  .card[data-status="failed"]::after {
+    animation: none;
+    opacity: 0.18;
+  }
+
+  .pulse-done::after,
+  .card[data-status="completed"][data-just-completed="true"]::after {
+    animation: none;
+    opacity: 0;
+  }
+
+  .panel-open .panel-halo {
+    animation: none;
+    opacity: 0;
+  }
+
+  :root[data-ambient="on"] .ambient-glow {
+    animation: none;
+    opacity: calc(0.3 * var(--theme-glow-factor));
+  }
+
+  .glow-layer {
+    transition: none;
+  }
+}

@@ -1,0 +1,42 @@
+[package]
+name = "shizuna"
+version = "0.9.0"
+edition = "2021"
+description = "Shizuna Download Manager"
+authors = ["Shizuna"]
+license = "PolyForm-Noncommercial-1.0.0"
+
+[lib]
+name = "shizuna_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+sdm-engine = { path = "../crates/sdm-engine" }
+tauri = { version = "2.13", features = ["tray-icon", "image-png"] }
+tauri-plugin-notification = "2.8"
+tauri-plugin-dialog = "2.9"
+tauri-plugin-opener = "2.7"
+tauri-plugin-single-instance = "2.5"
+tauri-plugin-autostart = "2.7"
+tauri-plugin-clipboard-manager = "2.5"
+tauri-plugin-deep-link = "2.6"
+axum = "0.8"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["rt-multi-thread", "macros", "time", "net", "sync"] }
+uuid = { version = "1", features = ["v4"] }
+url = "2"
+parking_lot = "0.12"
+dirs = "7"
+chrono = { version = "0.4", features = ["clock", "serde"] }
+base64 = "0.23"
+
+[target.'cfg(windows)'.dependencies]
+windows-sys = { version = "0.101", features = ["Win32_Foundation", "Win32_Security_Cryptography"] }
+
+[dev-dependencies]
+tower = { version = "0.5", features = ["util"] }
+tempfile = "3"

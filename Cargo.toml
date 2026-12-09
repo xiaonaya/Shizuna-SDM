@@ -1,0 +1,13 @@
+[workspace]
+resolver = "2"
+members = ["crates/sdm-engine", "crates/sdm-cli", "src-tauri"]
+
+[profile.release]
+# Thin LTO keeps the binary small. Dependencies keep a single codegen unit,
+# while the large app crate below uses 16 so LLVM can parallelize it.
+lto = "thin"
+codegen-units = 1
+strip = true
+
+[profile.release.package.shizuna]
+codegen-units = 16
