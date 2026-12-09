@@ -8,6 +8,7 @@ import "./styles/m3.css";
 import "./styles/achievement.css";
 import { AchievementStack, type AchievementItem, type AchievementPayload } from "./lib/achievement";
 import { applyTheme, readStoredTheme } from "./lib/theme";
+import { installNativeGuards } from "./lib/nativeGuards";
 
 /**
  * 成就提示小窗（`achievement`，透明 + 置顶 + 不带任务栏）。
@@ -24,6 +25,7 @@ const WINDOW_WIDTH = 380;
 const MAX_VISIBLE = 3;
 
 applyTheme(readStoredTheme());
+installNativeGuards();
 document.documentElement.classList.add("ach-html");
 document.body.classList.add("ach-body");
 

@@ -3,7 +3,7 @@ name = "sdm-engine"
 version = "0.1.0"
 edition = "2021"
 description = "Segmented, resumable download engine for Shizuna Download Manager"
-license = "PolyForm-Noncommercial-1.0.0"
+license = "AGPL-3.0-only"
 
 [dependencies]
 futures-util = "0.3"

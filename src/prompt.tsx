@@ -8,7 +8,10 @@ import "./styles/m3.css";
 import "./styles/prompt.css";
 import { ipc } from "./lib/ipc";
 import { applyTheme, readStoredTheme, themeById } from "./lib/theme";
+import { installNativeGuards } from "./lib/nativeGuards";
 import type { ClipboardCandidate } from "./types";
+
+installNativeGuards();
 
 const storedTheme = readStoredTheme();
 applyTheme(storedTheme);

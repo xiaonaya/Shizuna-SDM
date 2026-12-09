@@ -95,4 +95,8 @@ Developers are very welcome! Open an issue first so we can agree on the change, 
 
 ## License
 
-PolyForm Noncommercial 1.0.0 — free for noncommercial use, commercial use is not allowed.
+GNU Affero General Public License v3.0 (`AGPL-3.0-only`). You are free to use, study, modify and share it; if you run a modified version as a network service, you have to offer the corresponding source to its users.
+
+## 许可证
+
+GNU Affero 通用公共许可证第三版（`AGPL-3.0-only`）。可以自由使用、研究、修改和分发；如果把修改版作为网络服务提供给别人用，需要向使用者提供对应源码喵。

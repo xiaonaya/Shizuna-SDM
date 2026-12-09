@@ -3,7 +3,7 @@
 > 静水流深。下载如水流入容器：进度是水流，完成是水面归于平静。
 >
 > 本文最初是第 0 阶段交付物；阶段 1–4 已实现。2026-12-05 按反馈将视觉升级为
-> **Material Design 3**、主窗口改为**无边框**，并新增 **IDM 式独立下载悬浮窗** 与
+> **Material Design 3**、主窗口改为**无边框**，并新增 **独立下载悬浮窗** 与
 > **线程级下载量 / 峰值 / 平均速度**。详见 §0.6；§4 的旧线框与光效 token 仅作初版记录。
 
 ---
@@ -39,7 +39,7 @@
 - 启动时按主显示器工作区自适应尺寸：`width = clamp(92% 屏宽, 980, 1180)`，`height = clamp(88% 屏高, 620, 760)`。
 - 权限：`core:window:allow-{minimize,toggle-maximize,close,hide,show,set-focus,start-dragging,start-resize-dragging,set-size,is-visible}`。
 
-### 独立下载悬浮窗（IDM 式）
+### 独立下载悬浮窗
 
 - 独立 `WebviewWindow` label `progress`，加载 `progress.html`（Vite 多入口）。
 - **必须在 `setup` 主线程预创建**：在 Tauri 命令线程里临时 `WebviewWindowBuilder::build` 会得到 `about:blank`（已实测）。

@@ -3,6 +3,9 @@ import { createRoot } from "react-dom/client";
 import { ProgressWindow } from "./components/ProgressWindow";
 import "./styles/m3.css";
 import { applyTheme, readStoredTheme } from "./lib/theme";
+import { installNativeGuards } from "./lib/nativeGuards";
+
+installNativeGuards();
 
 document.documentElement.classList.add("pw-html");
 document.body.classList.add("pw-body");

@@ -20,7 +20,7 @@
 
 ### 0Z.2 这一批做完的东西
 
-**① 新增下载弹窗（IDM 风格，已完成并验收）**
+**① 新增下载弹窗（已完成并验收）**
 
 | 改动 | 关键点 |
 |---|---|
@@ -71,7 +71,7 @@ $R = "http.curloptResolve=github.com:443:140.82.112.3"
 git -c $R fetch origin main
 git reset --soft FETCH_HEAD
 git add -A
-git commit -m "v0.9.0: full source, update checker, IDM-style add window"
+git commit -m "v0.9.0: full source, update checker, standalone add window"
 
 # 2) 推（需要凭据，见下）
 git -c $R push origin main
@@ -484,7 +484,7 @@ $env:CARGO_TARGET_DIR = "I:\dev\sdm-target"
 
 ## 1. 一句话状态
 
-HTTP/HTTPS 直链下载器已可运行：Rust 多段引擎、Tauri 2 壳、Material 3 界面、无边框窗口、IDM 式独立下载悬浮窗。
+HTTP/HTTPS 直链下载器已可运行：Rust 多段引擎、Tauri 2 壳、Material 3 界面、无边框窗口、独立下载悬浮窗。
 **基础层 + 第一/二/三梯队核心功能、完成通知与 NSIS 安装包已完成并实测通过**；2026-12-06 又补上了镜像严格校验开关、任务卡分类徽标、连接级 abort 自动测试，三档测试（前端 / 引擎 20 项 / 后端 12 项）全绿。剩余只有 Edge 实机联调与少量可选优化。
 
 ---

@@ -343,7 +343,7 @@ export function SettingsDialog({
                 </Row>
                 <Row
                   title="独立下载悬浮窗"
-                  hint="像 IDM 一样，在桌面角落显示实时进度（默认关闭）"
+                  hint="在桌面角落显示实时进度（默认关闭）"
                 >
                   <Toggle
                     label="独立下载悬浮窗"
