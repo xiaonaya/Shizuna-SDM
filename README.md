@@ -51,7 +51,7 @@ npm run tauri -- build    # 打安装包
 
 ### 参与开发
 
-欢迎各位开发者一起来玩喵！提 Issue、改代码、加主题、修 Bug 都行；动手前先开个 Issue 聊聊想改什么，免得白写一场喵。
+欢迎各位开发者一起来玩喵！遇到 Bug、有问题、想要新功能，欢迎直接提交 Issue；想改代码也欢迎提 PR，动手前先开个 Issue 聊聊想改什么，免得白写一场喵。
 
 ---
 
@@ -91,7 +91,7 @@ Settings, task history and segment state live in `%APPDATA%\dev.shizuna.sdm\` (`
 
 ### Contributing
 
-Developers are very welcome! Open an issue first so we can agree on the change, then send a PR — themes, bug fixes and performance work are all appreciated.
+Developers are very welcome! Found a bug, have a question, or want a new feature? Please open an issue. Pull requests are welcome too — opening an issue first lets us agree on the change before you spend time on it.
 
 ## License
 
