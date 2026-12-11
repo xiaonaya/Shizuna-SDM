@@ -1,7 +1,7 @@
-# Shizuna Bridge
+# SDM Bridge
 
 Manifest V3 扩展，只做一件事：把浏览器下载**静默**交给
-[Shizuna Download Manager](../DESIGN.md)。
+[SDM Download Manager](https://github.com/xiaonaya/Shizuna-SDM/blob/main/DESIGN.md)。
 
 它不下载文件、不拦截请求、不注入页面、不弹窗。
 

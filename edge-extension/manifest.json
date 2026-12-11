@@ -1,8 +1,8 @@
 {
   "manifest_version": 3,
-  "name": "Shizuna Bridge",
-  "version": "0.1.0",
-  "description": "Silently hands browser downloads to Shizuna Download Manager.",
+  "name": "SDM Bridge",
+  "version": "0.9.0",
+  "description": "Silently hands browser downloads to SDM Download Manager.",
   "minimum_chrome_version": "109",
   "permissions": ["downloads", "cookies", "storage"],
   "host_permissions": ["http://127.0.0.1/*"],
@@ -12,7 +12,7 @@
   },
   "options_page": "options.html",
   "action": {
-    "default_title": "Shizuna Bridge — 点击打开设置"
+    "default_title": "SDM Bridge — 点击打开设置"
   },
   "icons": {
     "16": "icons/16.png",

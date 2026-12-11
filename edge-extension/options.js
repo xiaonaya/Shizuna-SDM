@@ -1,5 +1,5 @@
 /**
- * Shizuna Bridge — options page.
+ * SDM Bridge — options page.
  * Auto-saves to chrome.storage.local; the service worker reacts to changes.
  */
 
@@ -50,7 +50,7 @@ if (cachedTheme && THEME_NAMES[cachedTheme]) {
 }
 
 init().catch((err) => {
-  console.error("[shizuna] options init failed", err);
+  console.error("[sdm] options init failed", err);
 });
 
 async function init() {
@@ -201,7 +201,7 @@ async function onCookieToggle() {
     }
   } catch (err) {
     ui.captureCookies.checked = false;
-    console.warn("[shizuna] permission request failed", err);
+    console.warn("[sdm] permission request failed", err);
     setSaveState("权限请求失败，已关闭 Cookie 捕获", "bad");
   }
   updateCookieHint();

@@ -1,5 +1,5 @@
 /**
- * Shizuna Bridge — MV3 service worker.
+ * SDM Bridge — MV3 service worker.
  *
  * A silent bridge: it never downloads, never rewrites requests, and never
  * shows UI. It cancels only the downloads it is about to hand off, then
@@ -35,7 +35,7 @@ async function loadConfig() {
     const stored = await chrome.storage.local.get(DEFAULTS);
     cfg = { ...DEFAULTS, ...stored };
   } catch (err) {
-    console.warn("[shizuna] settings unavailable", err);
+    console.warn("[sdm] settings unavailable", err);
   }
   await updateBadge();
   return cfg;
@@ -99,7 +99,7 @@ async function handleCreated(item) {
       await restore(item);
     }
   } catch (err) {
-    console.warn("[shizuna] hand-off failed", err);
+    console.warn("[sdm] hand-off failed", err);
     if (cancelled) {
       try {
         await restore(item);
@@ -156,7 +156,7 @@ async function buildPayload(item) {
       cookie = list.map((c) => `${c.name}=${c.value}`).join("; ");
     } catch (err) {
       // No site permission: proceed without cookies, never interrupt.
-      console.debug("[shizuna] cookie read skipped", err);
+      console.debug("[sdm] cookie read skipped", err);
     }
   }
   return {
@@ -183,10 +183,10 @@ async function enqueue(port, payload, secret) {
       signal: controller.signal,
     });
     if (res.status === 202) return true;
-    console.warn("[shizuna] enqueue rejected", res.status);
+    console.warn("[sdm] enqueue rejected", res.status);
     return false;
   } catch (err) {
-    console.warn("[shizuna] enqueue failed", err);
+    console.warn("[sdm] enqueue failed", err);
     return false;
   } finally {
     clearTimeout(timer);
@@ -206,14 +206,14 @@ async function restore(item) {
     if (filename) options.filename = filename;
     await chrome.downloads.download(options);
   } catch (err) {
-    console.warn("[shizuna] restore failed, retrying without filename", err);
+    console.warn("[sdm] restore failed, retrying without filename", err);
     try {
       await chrome.downloads.download({
         url: item.url,
         conflictAction: "uniquify",
       });
     } catch (err2) {
-      console.error("[shizuna] restore unavailable", err2);
+      console.error("[sdm] restore unavailable", err2);
     }
   }
 }
