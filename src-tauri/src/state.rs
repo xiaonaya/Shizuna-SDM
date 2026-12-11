@@ -32,4 +32,6 @@ pub struct AppState {
     pub launch_url: Mutex<Option<String>>,
     /// 「新增下载」弹窗打开时要预填的链接
     pub add_url: Mutex<Option<String>>,
+    /// 用户手动关掉悬浮进度窗后，自动显示不再把它拉回来
+    pub progress_hidden: AtomicBool,
 }

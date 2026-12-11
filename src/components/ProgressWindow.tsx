@@ -5,7 +5,7 @@ import { currentMonitor } from "@tauri-apps/api/window";
 import { ArrowUpRight, GripVertical, Inbox, Maximize2, X } from "lucide-react";
 import { Logo } from "./Logo";
 import { IconButton } from "./IconButton";
-import { appWindow, hideCurrentWindow } from "../lib/window";
+import { appWindow } from "../lib/window";
 import { ipc } from "../lib/ipc";
 import { isActiveTask, useDownloads } from "../lib/useDownloads";
 import { formatBytes, formatEta, formatSpeed, percent } from "../lib/format";
@@ -66,7 +66,10 @@ export function ProgressWindow() {
           >
             <Maximize2 size={15} />
           </IconButton>
-          <IconButton label="隐藏悬浮窗" onClick={hideCurrentWindow}>
+          <IconButton
+            label="关闭悬浮窗"
+            onClick={() => void ipc.hideProgressWindow().catch(() => {})}
+          >
             <X size={15} />
           </IconButton>
         </header>

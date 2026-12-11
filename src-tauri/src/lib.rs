@@ -377,6 +377,7 @@ pub fn run() {
                 recovered: parking_lot::Mutex::new(recovered),
                 launch_url: parking_lot::Mutex::new(launch_url),
                 add_url: parking_lot::Mutex::new(None),
+                progress_hidden: std::sync::atomic::AtomicBool::new(false),
             });
 
             let seed_status: HashMap<String, sdm_engine::TaskStatus> = restored
@@ -430,6 +431,7 @@ pub fn run() {
                 round_window_corners(&main);
             }
             let _ = commands::ensure_progress_window(&app.handle().clone());
+            let _ = commands::ensure_add_window(&app.handle().clone());
             let _ = commands::ensure_prompt_window(&app.handle().clone());
             let _ = commands::ensure_achievement_window(&app.handle().clone());
 
@@ -439,6 +441,19 @@ pub fn run() {
         .on_window_event(|window, event| {
             if let tauri::WindowEvent::CloseRequested { api, .. } = event {
                 let app = window.app_handle();
+                // 这两个小窗只隐藏不销毁，避免下次重建时出现空白 / 不显示
+                if matches!(window.label(), "add" | "progress") {
+                    api.prevent_close();
+                    if window.label() == "progress" {
+                        if let Some(state) = app.try_state::<AppState>() {
+                            state
+                                .progress_hidden
+                                .store(true, std::sync::atomic::Ordering::Relaxed);
+                        }
+                    }
+                    let _ = window.hide();
+                    return;
+                }
                 let close_to_tray = app
                     .try_state::<AppState>()
                     .map(|state| state.settings.read().close_to_tray)

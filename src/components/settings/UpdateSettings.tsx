@@ -88,7 +88,7 @@ export function UpdateSettings({
       <div className="setting-row">
         <div className="setting-copy">
           <span>检查更新</span>
-          <p>当前版本 v{version || "0.9.0"}，从 GitHub Releases 拉取最新版本与说明</p>
+          <p>当前版本 v{version || "0.9.1"}，从 GitHub Releases 拉取最新版本与说明</p>
         </div>
         <button
           type="button"

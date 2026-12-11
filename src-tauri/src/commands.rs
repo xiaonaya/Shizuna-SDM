@@ -5,6 +5,7 @@ use crate::state::AppState;
 use sdm_engine::{DownloadSpec, ProbeResult, TaskSnapshot, TaskSource, TaskStatus};
 use serde::{Deserialize, Serialize};
 use std::path::PathBuf;
+use std::sync::atomic::Ordering;
 use tauri::{
     AppHandle, Emitter, Manager, PhysicalPosition, State, WebviewUrl, WebviewWindowBuilder,
 };
@@ -359,6 +360,10 @@ pub fn cmd_update_settings(
         }
         if let Some(value) = patch.progress_window {
             settings.progress_window = value;
+            // 重新打开设置里的开关时，允许自动显示重新接管。
+            if value {
+                state.progress_hidden.store(false, Ordering::Relaxed);
+            }
         }
         if let Some(value) = patch.windows_on_top {
             settings.windows_on_top = value;
@@ -496,9 +501,9 @@ pub fn cmd_get_about() -> AboutInfo {
     AboutInfo {
         version: env!("CARGO_PKG_VERSION"),
         author: "Shizuna",
-        license: "PolyForm Noncommercial 1.0.0",
-        ai_credit: "DeepSeek v4.1 Flash 1017",
-        notice: "设计与大部分代码在 AI 辅助下完成。PolyForm Noncommercial 不是 OSI 开源协议，禁止商业使用。",
+        license: "AGPL-3.0-only",
+        ai_credit: "DeepSeek-V4.1-Flash 1017 推理强度 Max",
+        notice: "设计与大部分代码在 AI 辅助下完成。AGPL-3.0 是 OSI 认可的开源协议；修改版若作为网络服务提供，需向用户提供对应源码。",
     }
 }
 
@@ -540,20 +545,32 @@ pub(crate) fn ensure_progress_window(app: &AppHandle) -> Result<tauri::WebviewWi
 }
 
 #[tauri::command]
-pub fn cmd_show_progress_window(app: AppHandle) -> Result<(), String> {
+pub fn cmd_show_progress_window(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> Result<(), String> {
+    // 用户手动关掉后，自动轮询不能再把它拉回来；显式开关会清掉这个标记。
+    if state.progress_hidden.load(Ordering::Relaxed) {
+        return Ok(());
+    }
     let window = ensure_progress_window(&app)?;
     let _ = window.show();
     Ok(())
 }
 
 #[tauri::command]
-pub fn cmd_toggle_progress_window(app: AppHandle) -> Result<bool, String> {
+pub fn cmd_toggle_progress_window(
+    app: AppHandle,
+    state: State<'_, AppState>,
+) -> Result<bool, String> {
     let window = ensure_progress_window(&app)?;
     let visible = window.is_visible().unwrap_or(false);
     if visible {
+        state.progress_hidden.store(true, Ordering::Relaxed);
         let _ = window.hide();
         Ok(false)
     } else {
+        state.progress_hidden.store(false, Ordering::Relaxed);
         let _ = window.show();
         let _ = window.set_focus();
         Ok(true)
@@ -561,7 +578,8 @@ pub fn cmd_toggle_progress_window(app: AppHandle) -> Result<bool, String> {
 }
 
 #[tauri::command]
-pub fn cmd_hide_progress_window(app: AppHandle) {
+pub fn cmd_hide_progress_window(app: AppHandle, state: State<'_, AppState>) {
+    state.progress_hidden.store(true, Ordering::Relaxed);
     if let Some(window) = app.get_webview_window("progress") {
         let _ = window.hide();
     }
@@ -615,17 +633,12 @@ pub fn cmd_open_add_window(
     url: String,
 ) -> Result<(), String> {
     *state.add_url.lock() = Some(url);
-    // 建窗要走主线程消息循环，放到后台线程做，别把命令线程堵死
-    let handle = app.clone();
-    std::thread::spawn(move || match ensure_add_window(&handle) {
-        Ok(window) => {
-            center_add_window(&handle, &window);
-            let _ = window.show();
-            let _ = window.set_focus();
-            let _ = window.emit("sdm://add-open", ());
-        }
-        Err(err) => eprintln!("[sdm] add window failed: {err}"),
-    });
+    // add 窗口在 setup 里预创建；这里只负责摆位置和显示，避免临时建窗出现空白。
+    let window = ensure_add_window(&app)?;
+    center_add_window(&app, &window);
+    let _ = window.show();
+    let _ = window.set_focus();
+    let _ = window.emit("sdm://add-open", ());
     Ok(())
 }
 

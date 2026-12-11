@@ -24,6 +24,15 @@ export interface VersionInfo {
 
 /** 每个版本首次启动时弹的说明（本地内置，离线也能弹） */
 export const CHANGELOG: Record<string, VersionInfo> = {
+  "0.9.1": {
+    version: "0.9.1",
+    notes: [
+      "修掉悬浮窗关闭后又被自动弹出来的问题喵",
+      "关于页许可证改为 AGPL-3.0-only，不再显示 PolyForm Noncommercial 喵",
+      "同一个下载链接只提示一次，不会每隔几秒重复弹喵",
+      "新增下载窗口启动时预创建，首次打开更稳喵",
+    ],
+  },
   "0.9.0": {
     version: "0.9.0",
     notes: [

@@ -441,11 +441,11 @@ export function SettingsDialog({
               <section className="setting-section about-section">
                 <h4>关于</h4>
                 <div className="about-card">
-                  <strong>Shizuna Download Manager v{about?.version ?? "0.1.0"}</strong>
+                  <strong>Shizuna Download Manager v{about?.version ?? "0.9.1"}</strong>
                   <span>作者 {about?.author ?? "Shizuna"}</span>
-                  <span>{about?.license ?? "PolyForm Noncommercial 1.0.0"}</span>
+                  <span>{about?.license ?? "AGPL-3.0-only"}</span>
                   <span className="about-ai">
-                    AI 参与：{about?.aiCredit ?? "DeepSeek v4.1 Flash 1017"}
+                    AI 参与：{about?.aiCredit ?? "DeepSeek-V4.1-Flash 1017 推理强度 Max"}
                   </span>
                   <p>{about?.notice}</p>
                 </div>

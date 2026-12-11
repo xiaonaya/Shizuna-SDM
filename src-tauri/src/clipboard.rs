@@ -4,7 +4,7 @@ use parking_lot::RwLock;
 use serde_json::json;
 use std::sync::atomic::{AtomicU64, Ordering};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::Duration;
 use tauri::{AppHandle, Emitter, Manager};
 use tauri_plugin_clipboard_manager::ClipboardExt;
 use url::Url;
@@ -99,7 +99,9 @@ pub fn detect_download_url(
 pub fn spawn(app: AppHandle, settings: Arc<RwLock<Settings>>) {
     tauri::async_runtime::spawn(async move {
         let generation = Arc::new(AtomicU64::new(0));
-        let mut last: Option<(String, Instant)> = None;
+        // 记录上一次看到的剪贴板原文，而不是只记 URL 和时间：
+        // 同一个链接一直躺在剪贴板里时，不应该每隔几秒反复弹提示。
+        let mut last_text: Option<String> = None;
         let mut primed = false;
         loop {
             tokio::time::sleep(Duration::from_millis(700)).await;
@@ -120,25 +122,20 @@ pub fn spawn(app: AppHandle, settings: Arc<RwLock<Settings>>) {
             if text.len() > 8192 {
                 continue;
             }
+            if last_text.as_deref() == Some(text.as_str()) {
+                continue;
+            }
+            last_text = Some(text.clone());
             if !primed {
-                // Prime on the first loop pass, even when it is not a URL, so
-                // the first link copied after startup is not swallowed.
+                // 应用启动时已经在剪贴板里的内容只做基线，不弹提示；
+                // 之后用户真正复制新内容时再判断。
                 primed = true;
-                if let Some((url, _, _)) = detect_download_url(&text, require_ext, &allowed) {
-                    last = Some((url, Instant::now()));
-                }
                 continue;
             }
             let Some((url, host, filename)) = detect_download_url(&text, require_ext, &allowed)
             else {
                 continue;
             };
-            if let Some((previous, at)) = &last {
-                if previous == &url && at.elapsed() < Duration::from_secs(8) {
-                    continue;
-                }
-            }
-            last = Some((url.clone(), Instant::now()));
 
             let _ = app.emit(
                 "sdm://clipboard-candidate",

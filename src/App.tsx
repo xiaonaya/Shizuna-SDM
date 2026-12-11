@@ -473,7 +473,7 @@ export default function App() {
 
         <footer className="statusbar">
           <span className="status-brand">
-            <Sparkles size={12} /> Shizuna {about?.version ?? "0.9.0"}
+            <Sparkles size={12} /> Shizuna {about?.version ?? "0.9.1"}
           </span>
           <span>
             <Download size={12} /> {tasks.length} 任务 ·{" "}
