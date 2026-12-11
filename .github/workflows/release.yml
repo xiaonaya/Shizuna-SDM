@@ -1,0 +1,48 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v0.9.1"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - uses: dtolnay/rust-toolchain@stable
+
+      - name: Install frontend dependencies
+        run: npm ci
+
+      - name: Build NSIS installer
+        run: npm run tauri build
+
+      - name: Prepare release assets
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Force release | Out-Null
+          Copy-Item "src-tauri/target/release/bundle/nsis/Shizuna Download Manager_0.9.1_x64-setup.exe" "release/Shizuna-Setup-0.9.1-x64.exe"
+          Compress-Archive -Path edge-extension/* -DestinationPath "release/SDM-Bridge-0.9.0.zip" -Force
+
+      - name: Publish pre-release
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create v0.9.1 `
+            "release/Shizuna-Setup-0.9.1-x64.exe" `
+            "release/SDM-Bridge-0.9.0.zip" `
+            --title "Shizuna Download Manager v0.9.1" `
+            --notes-file RELEASE_NOTES_v0.9.1.md `
+            --prerelease `
+            --verify-tag
